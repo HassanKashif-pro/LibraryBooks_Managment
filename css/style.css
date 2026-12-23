@@ -237,6 +237,10 @@ p {
   gap: 7px;
 }
 
+.field-full {
+  grid-column: 1 / -1;
+}
+
 .field label,
 .field legend {
   color: var(--ink);
