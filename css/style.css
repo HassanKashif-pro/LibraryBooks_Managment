@@ -364,6 +364,117 @@ p {
   border-bottom: 1px solid rgb(23 61 50 / 18%);
 }
 
+.about-highlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+  align-items: center;
+  gap: 36px;
+  padding: clamp(24px, 4vw, 42px);
+}
+
+.about-highlight p:last-child {
+  margin-bottom: 0;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  display: grid;
+  min-height: 132px;
+  align-content: center;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--lime);
+}
+
+.stat-card strong {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.stat-card span {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.about-services {
+  padding-top: 64px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  min-height: 190px;
+  padding: 24px;
+}
+
+.service-number {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.service-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.about-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  gap: 20px;
+  padding-top: 64px;
+}
+
+.contact-card {
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.contact-card h2,
+.contact-card .eyebrow {
+  color: var(--lime);
+}
+
+.contact-card a {
+  color: var(--surface);
+}
+
+.contact-card .text-link {
+  color: var(--lime);
+}
+
+.contact-card p {
+  margin-bottom: 10px;
+}
+
+.contact-card .text-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+
 @media (max-width: 640px) {
   .site-header,
   .page-shell,
@@ -402,7 +513,10 @@ p {
   }
 
   .home-hero,
-  .home-lower {
+  .home-lower,
+  .about-highlight,
+  .service-grid,
+  .about-bottom {
     grid-template-columns: 1fr;
   }
 
