@@ -26,23 +26,24 @@
       <h1>Borrow a book</h1>
     </section>
 
-    <form class="book-form panel">
+    <form id="borrow-form" class="book-form panel" novalidate>
       <div class="form-grid">
         <div class="field">
           <label for="reader-name">Name</label>
-          <input id="reader-name" type="text" autocomplete="name">
+          <input id="reader-name" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="reader-email">Email</label>
-          <input id="reader-email" type="email" autocomplete="email">
+          <input id="reader-email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
           <label for="book-title">Book title</label>
-          <input id="book-title" type="text">
+          <input id="book-title" name="title" type="text" list="catalog-titles" required>
+          <datalist id="catalog-titles"></datalist>
         </div>
         <div class="field">
           <label for="book-genre">Genre</label>
-          <select id="book-genre">
+          <select id="book-genre" name="genre">
             <option value="">Select a genre</option>
             <option>Fiction</option>
             <option>Travel</option>
@@ -54,13 +55,22 @@
         </div>
         <div class="field field-full">
           <label for="reader-note">Message (optional)</label>
-          <textarea id="reader-note"></textarea>
+          <textarea id="reader-note" name="note"></textarea>
         </div>
       </div>
+      <div id="borrow-status" class="form-status" role="status" aria-live="polite"></div>
       <div>
         <button class="button" type="submit">Submit</button>
       </div>
     </form>
   </main>
+  <div id="app-status" class="app-status" role="status" aria-live="polite" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/members.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/file-handler.js"></script>
 </body>
 </html>

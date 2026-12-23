@@ -26,6 +26,24 @@
       <h1>Book catalog</h1>
     </section>
 
+    <section class="catalog-tools panel" aria-label="Catalog controls">
+      <div class="catalog-search">
+        <label for="catalog-search-input">Search</label>
+        <input id="catalog-search-input" type="search" placeholder="Title, author, genre, or ID">
+      </div>
+      <div class="field">
+        <label for="catalog-genre-filter">Genre</label>
+        <select id="catalog-genre-filter">
+          <option value="">All genres</option>
+        </select>
+      </div>
+      <div class="catalog-actions">
+        <button class="button button-secondary" id="export-data" type="button">Export data</button>
+        <button class="button button-secondary" id="import-data" type="button">Import data</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
     <section class="panel table-wrap" aria-label="Library book collection">
       <table class="data-table">
         <caption>Books in our collection</caption>
@@ -36,48 +54,21 @@
             <th scope="col">Author</th>
             <th scope="col">Genre</th>
             <th scope="col">Availability</th>
+            <th scope="col">Action</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <th scope="row">F-101</th>
-            <td>The Quiet Atlas</td>
-            <td>Maya Reed</td>
-            <td>Travel</td>
-            <td>Available</td>
-          </tr>
-          <tr>
-            <th scope="row">F-102</th>
-            <td>A House of Salt</td>
-            <td>Nora Ellis</td>
-            <td>Fiction</td>
-            <td>On loan</td>
-          </tr>
-          <tr>
-            <th scope="row">F-103</th>
-            <td>Small Worlds, Big Ideas</td>
-            <td>Amir Shah</td>
-            <td>Science</td>
-            <td>Available</td>
-          </tr>
-          <tr>
-            <th scope="row">F-104</th>
-            <td>The Art of Learning</td>
-            <td>Leah Morgan</td>
-            <td>Education</td>
-            <td>Available</td>
-          </tr>
-          <tr>
-            <th scope="row">F-105</th>
-            <td>Gardens After Rain</td>
-            <td>Samir Khan</td>
-            <td>Nature</td>
-            <td>On loan</td>
-          </tr>
-        </tbody>
+        <tbody id="catalog-tbody"></tbody>
       </table>
     </section>
 
   </main>
+  <div id="app-status" class="app-status" role="status" aria-live="polite" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/members.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/file-handler.js"></script>
 </body>
 </html>
